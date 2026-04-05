@@ -1,0 +1,259 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+	<title>Dynamons World :)</title>
+	<meta id="viewport" name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <link rel="icon" type="image/png" href="favicon.png">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+  <meta property="og:title" content="Dynamons World Modded" />
+  <meta property="og:description" content="Chơi dynamons world modded bởi tinysweet - discord : tinysweet_dev" />
+  <meta property="og:image" content="https://tinysweet.qzz.io/dynamons/favicon.png" />
+  <meta property="og:url" content="https://tinysweet.qzz.io/dynamons/" />
+  <meta property="og:type" content="website" />
+	<script type="text/javascript">
+        console.log("Game Modded By DDatiOS");
+        window.GameAnalytics = { configureAutoDetectAppVersion: function() {}, setEnabledInfoLog: function() {}, setEnabledVerboseLog: function() {}, initialize: function() {}, startSession: function() {} };
+        window.plugins = { impacTracking: { requestTracking: function(arg1, successCallback, errorCallback) { if (typeof successCallback === 'function') { successCallback("granted"); } } } };
+        window.notificationAuthorization = { requestNotificationAuthorization: function(callback) { if (typeof callback === 'function') { callback(); } } };
+        window.navigator.didomi = { initialize: function(apiKey, anotherKey, successCallback, errorCallback) { if (typeof errorCallback === 'function') { errorCallback(); } }, getUserConsent: function(callback) { if(typeof callback === 'function') { callback('true'); } }, setUserDisagreeToAll: function() {}, showNotice: function() {} };
+        window.store = { QUIET: 'quiet', NON_CONSUMABLE: 'non_consumable', CONSUMABLE: 'consumable', verbosity: '', when: function() { return this; }, updated: function() { return this; }, error: function(cb) { return this; }, approved: function() { return this; }, cancelled: function(cb) { return this; }, finished: function() { return this; }, initiated: function() { return this; }, register: function() {}, order: function() {}, get: function(productId) { return { id: productId, price: "$0.99", title: "Mock Product", state: "approved", owned: true }; }, refresh: function() { var mockPromise = { completed: function(callback) { if (typeof callback === 'function') { callback(); } return this; }, failed: function(callback) { return this; }, cancelled: function(callback) { return this; } }; return mockPromise; } };
+        window.cordova = { plugin: { cloudsettings: { isSignedInToICloud: function(callback) { if (typeof callback === 'function') { callback(false); } }, enableDebug: function() {}, exists: function() {}, save: function() {}, load:function() {} } }, plugins: { impacTracking: window.plugins.impacTracking, firebase: { analytics: { logEvent: function(name, params) { console.log("Mock: FirebaseAnalytics.logEvent() -> Name: " + name, params); } } } } };
+    </script>
+    <script type="text/javascript" src="./lib/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script type="text/javascript" src="./lib/firebase-database.js"></script>
+	<style>
+        html,body{
+margin:0;
+padding:0;
+width:100%;
+height:100%;
+overflow:hidden;
+background:#000;
+}
+        canvas {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@media (pointer: coarse) {
+  canvas {
+    touch-action: auto;
+  }
+}
+
+@media (pointer: fine) {
+  canvas {
+    touch-action: none;
+  }
+}
+        #content{
+position:absolute;
+left:0;
+top:0;
+right:0;
+bottom:0;
+background:#000;
+}
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+#version {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 999;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 9999px;
+
+  background:
+    linear-gradient(#000, #000) padding-box,
+    conic-gradient(
+      from var(--angle),
+      transparent 0deg,
+      transparent 270deg,
+      rgba(255,255,255,0.9) 290deg,
+      rgba(255,255,255,0.4) 310deg,
+      transparent 330deg,
+      transparent 360deg
+    ) border-box;
+
+  border: 1.5px solid transparent;
+  animation: spinAngle 2.8s linear infinite;
+}
+
+#version::before,
+#version::after {
+  display: none;
+}
+
+@keyframes spinAngle {
+  to {
+    --angle: 360deg;
+  }
+}
+    </style>
+</head>
+<body>
+
+<div id="version">version 1.12.62 web modded</div>
+<div id="content"></div>
+
+<script type="text/javascript">
+	function addScript(src, buster, callback) {
+		var s = document.createElement('script'); s.setAttribute('src', src + '?v=' + buster);
+		if (typeof callback === 'function') { s.onload = callback; } document.body.appendChild(s);
+	}
+
+	document.addEventListener("deviceready", function() {
+		addScript('version.js', Date.now(), function () {
+			addScript("./dynamons_world.min.js", Date.now(), function () {
+    const BASE_WIDTH = 720;
+const BASE_HEIGHT = 1440;
+
+function resizeGame(){
+
+const screenW = window.innerWidth;
+const screenH = window.visualViewport
+? window.visualViewport.height
+: window.innerHeight;
+
+const scale = Math.min(
+screenW / BASE_WIDTH,
+screenH / BASE_HEIGHT
+);
+
+const renderW = BASE_WIDTH * scale;
+const renderH = BASE_HEIGHT * scale;
+
+const content = document.getElementById("content");
+
+content.style.width = renderW + "px";
+content.style.height = renderH + "px";
+content.style.left = (screenW - renderW) / 2 + "px";
+content.style.top = (screenH - renderH) / 2 + "px";
+}
+
+resizeGame();
+window.addEventListener("resize", resizeGame);
+
+lime.embed(
+    "dynamons_world",
+    "content",
+    BASE_WIDTH,
+    BASE_HEIGHT,
+    { background: "000000" }
+);
+});
+		});
+	});
+    setTimeout(function() { document.dispatchEvent(new Event('deviceready')); }, 3000);
+</script>
+
+<script>
+(function () {
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if (isMobile) {
+    console.log("[INFO] Mobile detected â†’ native touch only");
+    return;
+  }
+  if (window.__FAKE_TOUCH_ENABLED__) return;
+  window.__FAKE_TOUCH_ENABLED__ = true;
+
+  let isDown = false;
+  let canvas = null;
+
+  const waitCanvas = setInterval(() => {
+    canvas = document.querySelector("canvas");
+    if (canvas) {
+      clearInterval(waitCanvas);
+      init();
+      console.log("[OK] Fake touch ready");
+    }
+  }, 100);
+
+  function init() {
+    canvas.setAttribute("tabindex", "0");
+    canvas.focus();
+
+    function createTouch(type, x, y) {
+      const touch = new Touch({
+        identifier: 0,
+        target: canvas,
+        clientX: x,
+        clientY: y,
+        pageX: x,
+        pageY: y,
+        radiusX: 10,
+        radiusY: 10,
+        rotationAngle: 0,
+        force: 1
+      });
+
+      const event = new TouchEvent(type, {
+        touches: type === "touchend" ? [] : [touch],
+        targetTouches: type === "touchend" ? [] : [touch],
+        changedTouches: [touch],
+        bubbles: true,
+        cancelable: true
+      });
+
+      canvas.dispatchEvent(event);
+    }
+
+    canvas.addEventListener("pointerdown", e => {
+      if (e.pointerType !== "mouse") return;
+      if (e.button !== 0) return;
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      isDown = true;
+      createTouch("touchstart", e.clientX, e.clientY);
+    });
+
+    window.addEventListener("pointermove", e => {
+      if (!isDown) return;
+      createTouch("touchmove", e.clientX, e.clientY);
+    });
+
+    window.addEventListener("pointerup", e => {
+      if (!isDown) return;
+      isDown = false;
+      createTouch("touchend", e.clientX, e.clientY);
+    });
+
+    window.addEventListener("blur", () => {
+      if (!isDown) return;
+      isDown = false;
+      createTouch("touchend", 0, 0);
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && isDown) {
+        isDown = false;
+        createTouch("touchend", 0, 0);
+      }
+    });
+  }
+})();
+</script>
+
+
+<script>
+document.addEventListener("contextmenu", function (e) {
+  if (e.target.tagName === "CANVAS") {
+    e.preventDefault();
+    return false;
+  }
+});
+</script>
+</body>
+</html>
