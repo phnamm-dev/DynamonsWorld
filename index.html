@@ -120,29 +120,34 @@ background:#000;
 const BASE_HEIGHT = 1440;
 
 function resizeGame(){
+  const content = document.getElementById("content");
+  if (!content) return; // ở đây thì phải check tránh bị ăn lỗi style như vừa nãy 
 
-const screenW = window.innerWidth;
-const screenH = window.visualViewport
-? window.visualViewport.height
-: window.innerHeight;
+  const screenW = window.innerWidth; // hentai !!! baka!!! tại sao lại nhìn code này chứ
+  const screenH = window.visualViewport // hentai !!! baka!!! tại sao lại nhìn code này chứ
+    ? window.visualViewport.height // hentai !!! baka!!! tại sao lại nhìn code này chứ
+    : window.innerHeight; // hentai !!! baka!!! tại sao lại nhìn code này chứ
 
-const scale = Math.min(
-screenW / BASE_WIDTH,
-screenH / BASE_HEIGHT
-);
+  const scale = Math.min(
+    screenW / BASE_WIDTH,
+    screenH / BASE_HEIGHT
+  );
 
-const renderW = BASE_WIDTH * scale;
-const renderH = BASE_HEIGHT * scale;
+  const renderW = BASE_WIDTH * scale;
+  const renderH = BASE_HEIGHT * scale;
 
-const content = document.getElementById("content");
-
-content.style.width = renderW + "px";
-content.style.height = renderH + "px";
-content.style.left = (screenW - renderW) / 2 + "px";
-content.style.top = (screenH - renderH) / 2 + "px";
+  content.style.width = renderW + "px"; // hentai !!! baka!!! tại sao lại nhìn code này chứ
+  content.style.height = renderH + "px"; // hentai !!! baka!!! tại sao lại nhìn code này chứ
+  content.style.left = (screenW - renderW) / 2 + "px"; // hentai !!! baka!!! tại sao lại nhìn code này chứ
+  content.style.top = (screenH - renderH) / 2 + "px"; // hentai !!! baka!!! tại sao lại nhìn code này chứ
 }
 
-resizeGame();
+// ahhhhhhh chắc phải timeout một chút tránh quá sớm
+window.addEventListener("load", () => {
+  resizeGame();
+  setTimeout(resizeGame, 100);
+});
+
 window.addEventListener("resize", resizeGame);
 
 lime.embed(
